@@ -1058,6 +1058,38 @@ setTimeout(muat,5000);})(window,document,'dataLayer','GTM-PNJW22Z');</script>
       .blog__grid { padding: 0 16px; }
       .ig__grid { padding: 0 16px; gap: 6px; }
     }
+    /* ── Jelajah 3D (di dalam #house-tour) ── */
+    .t3 { margin-top: 56px; }
+    .t3__judul { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px,3vw,38px);
+      line-height: 1.15; color: var(--navy); text-align: center; margin: 0; }
+    .t3__sub { max-width: 560px; margin: 10px auto 26px; text-align: center; font-size: 15px;
+      line-height: 1.55; color: var(--muted); }
+    .t3__grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .t3__card { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease; }
+    .t3__card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(27,42,100,.45); }
+    .t3__card:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .t3__card img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover;
+      object-position: top; background: #dfe6ef; }
+    .t3__isi { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; font-size: 13px; color: var(--muted); }
+    .t3__isi b { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--navy); }
+    .t3__isi small { font-size: 13px; }
+    .t3__isi > span { margin-top: 6px; }
+    .t3__isi i { margin-top: auto; padding-top: 12px; font-style: normal; font-weight: 600; font-size: 14px; color: var(--navy); }
+    .t3__card:hover i { color: var(--orange); }
+    @media (max-width: 900px) { .t3__grid { grid-template-columns: repeat(2,1fr); gap: 12px; } .t3__isi { padding: 12px; } }
+    .t3-lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0; padding: 0; border: 0; background: #dfe6ef; }
+    .t3-lb[open] { display: flex; flex-direction: column; }
+    .t3-lb__bar { display: flex; align-items: center; gap: 10px; background: var(--navy); color: #fff;
+      padding: calc(8px + env(safe-area-inset-top)) 14px 8px; }
+    .t3-lb__bar b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t3-lb__bar a, .t3-lb__bar button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+      border: 0; border-radius: 22px; font: 600 14px/1 var(--font-body, inherit); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .t3-lb__bar a { background: #fff; color: var(--navy); }
+    .t3-lb__bar button { background: rgba(255,255,255,.16); color: #fff; }
+    .t3-lb iframe { flex: 1; min-height: 0; width: 100%; border: 0; display: block; }
   </style>
 </head>
 <body>
@@ -1372,7 +1404,7 @@ setTimeout(muat,5000);})(window,document,'dataLayer','GTM-PNJW22Z');</script>
     <div class="section__head container">
       <span class="eyebrow">→ HOUSE TOUR</span>
       <h2 class="section-title reveal">Lihat langsung<br>isi rumahnya.</h2>
-      <p class="section-lead reveal reveal--delay-1" style="margin-top:14px;">Tur unit asli yang sudah jadi &amp; diserahterimakan dari proyek-proyek kami — seperti datang langsung ke lokasi, dari mana saja.</p>
+      <p class="section-lead reveal reveal--delay-1" style="margin-top:14px;">Tonton video tur unit asli yang sudah jadi &amp; diserahterimakan, atau keliling sendiri tiap tipe dalam 3D.</p>
     </div>
     <div class="ht__grid container reveal">
       <button class="ht__card" type="button" onclick="openHt('I-tiiVbbyrI')" aria-label="Putar house tour Yuri — Kawa Living">
@@ -1401,6 +1433,47 @@ setTimeout(muat,5000);})(window,document,'dataLayer','GTM-PNJW22Z');</script>
       <a href="/kawa-living/#house-tour" style="color:var(--navy);font-weight:500;">Kawa Living</a> &amp;
       <a href="/tentrem-bhumi/#house-tour" style="color:var(--navy);font-weight:500;">Tentrem Bhumi</a>.
     </p>
+    <!-- Jelajah 3D: semua tipe Kawa Living & Tentrem Bhumi. Viewer-nya di rumahjgs.com/tipe
+         (sumber: repo source-3d), dibuka dalam lapisan layar penuh oleh skrip "JELAJAH 3D"
+         di bawah; baru dimuat saat kartu ditekan. Tanpa JS, tautannya tetap jalan. -->
+    <div class="t3 container" id="jelajah-3d">
+      <h3 class="t3__judul">Keliling sendiri dalam 3D</h3>
+      <p class="t3__sub">Pilih tipe rumah, lalu masuk dan lihat tiap ruangnya. Model 3D adalah ilustrasi; acuan akhir tetap spesifikasi resmi.</p>
+      <div class="t3__grid">
+        <a class="t3__card" href="https://rumahjgs.com/tipe/yuri" target="_blank" rel="noopener" data-t3="Yuri" data-proyek="Kawa Living">
+          <img src="/assets/img/tipe-3d/yuri.webp" alt="Model 3D rumah tipe Yuri — Kawa Living" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Yuri</b><small>Kawa Living</small><span>1 lantai · 2 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+        <a class="t3__card" href="https://rumahjgs.com/tipe/hiroi-yuri" target="_blank" rel="noopener" data-t3="Hiroi Yuri" data-proyek="Kawa Living">
+          <img src="/assets/img/tipe-3d/hiroi-yuri.webp" alt="Model 3D rumah tipe Hiroi Yuri — Kawa Living" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Hiroi Yuri</b><small>Kawa Living</small><span>1 lantai · 2 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+        <a class="t3__card" href="https://rumahjgs.com/tipe/mizu" target="_blank" rel="noopener" data-t3="Mizu" data-proyek="Kawa Living">
+          <img src="/assets/img/tipe-3d/mizu.webp" alt="Model 3D rumah tipe Mizu — Kawa Living" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Mizu</b><small>Kawa Living</small><span>1 lantai · 2 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+        <a class="t3__card" href="https://rumahjgs.com/tipe/himawari" target="_blank" rel="noopener" data-t3="Himawari" data-proyek="Kawa Living">
+          <img src="/assets/img/tipe-3d/himawari.webp" alt="Model 3D rumah tipe Himawari — Kawa Living" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Himawari</b><small>Kawa Living</small><span>2 lantai · 2 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+        <a class="t3__card" href="https://rumahjgs.com/tipe/okina" target="_blank" rel="noopener" data-t3="Okina" data-proyek="Kawa Living">
+          <img src="/assets/img/tipe-3d/okina.webp" alt="Model 3D rumah tipe Okina — Kawa Living" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Okina</b><small>Kawa Living</small><span>2 lantai · 3 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+        <a class="t3__card" href="https://rumahjgs.com/tipe/andrawina" target="_blank" rel="noopener" data-t3="Andrawina" data-proyek="Tentrem Bhumi">
+          <img src="/assets/img/tipe-3d/andrawina.webp" alt="Model 3D rumah tipe Andrawina — Tentrem Bhumi" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Andrawina</b><small>Tentrem Bhumi</small><span>2 lantai · 3 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+        <a class="t3__card" href="https://rumahjgs.com/tipe/bhama" target="_blank" rel="noopener" data-t3="Bhama" data-proyek="Tentrem Bhumi">
+          <img src="/assets/img/tipe-3d/bhama.webp" alt="Model 3D rumah tipe Bhama — Tentrem Bhumi" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Bhama</b><small>Tentrem Bhumi</small><span>1 lantai · 2 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+        <a class="t3__card" href="https://rumahjgs.com/tipe/cantya" target="_blank" rel="noopener" data-t3="Cantya" data-proyek="Tentrem Bhumi">
+          <img src="/assets/img/tipe-3d/cantya.webp" alt="Model 3D rumah tipe Cantya — Tentrem Bhumi" width="840" height="840" loading="lazy" decoding="async">
+          <span class="t3__isi"><b>Cantya</b><small>Tentrem Bhumi</small><span>1 lantai · 2 kamar tidur</span><i>Masuk dalam 3D ›</i></span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- ══ PENGHARGAAN ═══════════════════════════════════════════ -->
@@ -2147,6 +2220,64 @@ Syarat SHM mengikuti aturan di DIY - Khusus unit KPR, proses mengikuti ketentuan
   })();
 </script>
 
+<script>
+/* JELAJAH 3D: kartu .t3__card membuka viewer rumahjgs.com/tipe dalam lapisan layar penuh.
+   Tautan "Semua tipe" di dalam viewer = pindah halaman di iframe (load kedua) → lapisan
+   ditutup, kembali ke daftar tipe di beranda. Tombol Back di HP juga menutup lapisan. */
+(function () {
+  var grid = document.querySelector('.t3__grid');
+  if (!grid || !window.HTMLDialogElement) return;
+  var d, frame;
+
+  function bersih() {
+    if (frame) { frame.remove(); frame = null; }
+    document.body.style.overflow = '';
+  }
+  // Pindah halaman di iframe menambah satu langkah riwayat, jadi mundur bisa perlu dua kali.
+  function mundur() {
+    if (d.open || !history.state || !history.state.t3) return;
+    history.back();
+    setTimeout(mundur, 300);
+  }
+  function buat() {
+    d = document.createElement('dialog');
+    d.className = 't3-lb';
+    d.innerHTML = '<div class="t3-lb__bar"><b></b><a target="_blank" rel="noopener">Tanya via WA</a>' +
+      '<button type="button">Tutup</button></div>';
+    document.body.appendChild(d);
+    d.querySelector('button').addEventListener('click', function () { d.close(); });
+    d.addEventListener('close', function () {
+      bersih();
+      mundur();
+    });
+    window.addEventListener('popstate', function () { if (d.open) d.close(); });
+  }
+  grid.addEventListener('click', function (e) {
+    var a = e.target.closest('.t3__card');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (!d) buat();
+    var nama = a.dataset.t3 + ' — ' + a.dataset.proyek;
+    d.setAttribute('aria-label', 'Jelajah 3D ' + nama);
+    d.querySelector('b').textContent = nama;
+    d.querySelector('a').href = 'https://wa.me/6289506888328?text=' +
+      encodeURIComponent('Halo JGS, saya sudah lihat 3D tipe ' + a.dataset.t3 + ' (' + a.dataset.proyek + ') dan ingin tanya-tanya. (via web)');
+    frame = document.createElement('iframe');
+    frame.title = 'Model 3D ' + nama;
+    frame.allow = 'fullscreen';
+    var ini = frame, muat = 0;
+    frame.addEventListener('load', function () {
+      if (ini !== frame) return;
+      if (++muat > 1) d.close(); else ini.focus();
+    });
+    frame.src = a.href;
+    d.appendChild(frame);
+    history.pushState({ t3: 1 }, '');
+    document.body.style.overflow = 'hidden';
+    d.showModal();
+  });
+})();
+</script>
 <script src="/assets/js/pricelist-modal.js?v=20261009" data-agent="dwi" defer></script>
 
 <!-- ═════════════════════════════════════════════════════════════════
