@@ -924,12 +924,13 @@ main > section { position: relative; z-index: 1; }
   -webkit-mask-image: linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
   mask-image: linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); }
 .st-tick__mask::-webkit-scrollbar { display: none; }
-.st-tick__rail { display: flex; gap: 12px; width: max-content; }
-.st-tick__item { flex: none; width: 124px; text-decoration: none; color: inherit; }
-.st-tick__item img { width: 124px; height: 124px; object-fit: cover; object-position: center 55%;
-  border-radius: 12px; display: block; background: rgba(27,42,100,.06); }
+/* padding atas/bawah: ruang untuk garis oranye hover, kalau tidak terpotong mask */
+.st-tick__rail { display: flex; gap: 16px; width: max-content; padding: 5px 0; }
+.st-tick__item { flex: none; width: 220px; text-decoration: none; color: inherit; }
+.st-tick__item img { width: 220px; height: 220px; object-fit: cover; object-position: center 55%;
+  border-radius: 14px; display: block; background: rgba(27,42,100,.06); }
 .st-tick__item:hover img { outline: 2px solid var(--orange); outline-offset: 2px; }
-.st-tick__cap { display: block; font-size: 11px; color: var(--muted); margin-top: 7px;
+.st-tick__cap { display: block; font-size: 13px; color: var(--muted); margin-top: 10px;
   line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-tick__cap b { display: block; color: var(--ink); font-weight: 600; }
 
@@ -1008,8 +1009,9 @@ main > section { position: relative; z-index: 1; }
   .st__grid > .st__card:nth-child(5) .st__media { aspect-ratio: 16 / 10; }
   .stp__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .st-tick { margin-top: 18px; padding-top: 15px; }
-  .st-tick__item, .st-tick__item img { width: 96px; }
-  .st-tick__item img { height: 96px; }
+  .st-tick__rail { gap: 12px; }
+  .st-tick__item, .st-tick__item img { width: 160px; }
+  .st-tick__item img { height: 160px; }
   .st__name { font-size: 13px; }
 }
 

@@ -20,7 +20,7 @@
   /* ── util ──────────────────────────────────────────────────── */
 
   /* Pasang thumbnail 400px (~18KB) dari feed, bukan foto 1600px.
-     Kotak ticker cuma 124px (global.css .st-tick__item img) — dulu tiap
+     Kotak ticker cuma 220px (global.css .st-tick__item img) — dulu tiap
      kunjungan beranda mengunduh 466KB hanya untuk enam perangko itu, dan
      kuota cached egress Supabase habis (5,77 dari 5 GB, 12 Sep 2026).
 
