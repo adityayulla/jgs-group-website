@@ -65,13 +65,18 @@ jobs:
       # PDF-nya juga sering dibangun manual dari Mac. Arial & Georgia
       # dipasang supaya huruf (dan karena itu potongan halaman) di runner
       # sama persis dengan hasil di Mac.
+      # File font disimpan di cache, jadi SourceForge hanya disentuh kalau
+      # cache-nya hilang; itu pun dicoba ke beberapa mirror.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/font-pricelist
+          key: font-pricelist-${{ hashFiles('tools/pricelist/pasang-font.sh') }}
+
       - name: Pasang font Arial & Georgia
         run: |
-          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" \
-            | sudo debconf-set-selections
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ttf-mscorefonts-installer fonts-liberation
-          sudo fc-cache -f
+          sudo apt-get install -y -qq cabextract fonts-liberation
+          tools/pricelist/pasang-font.sh "$HOME/.cache/font-pricelist"
 
       - name: Pastikan Chrome ada
         run: google-chrome --version
