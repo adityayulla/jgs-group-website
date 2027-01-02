@@ -104,6 +104,9 @@ jobs:
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # -u: semua berkas terlacak yang diubah tools/harga & tools/promo
+          # (halaman web, peta.json) ikut terbit, bukan cuma PDF-nya.
+          git add -u
           git add assets/pdf download
           git commit -m "Pricelist ikut dashboard ($(date -u -d '+7 hours' '+%-d %b %Y'))"
           git push
